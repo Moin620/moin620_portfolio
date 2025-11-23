@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Moinuddin | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-height: 8vh;
+            background-color: rgba(31, 31, 31, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 173, 181, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #00adb5;
+        }
+
+        .nav-links {
+            display: flex;
+            width: 40%;
+            justify-content: space-around;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #00adb5;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #00adb5;
+        }
+
+        /* Burger Menu */
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: #e0e0e0;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 92vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 173, 181, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight {
+            color: #00adb5;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h3 {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #a0a0a0;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .typewriter {
+            min-height: 40px;
+        }
+
+        #typing-text {
+            color: #00adb5;
+            border-right: 3px solid #00adb5;
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: #00adb5; }
+            51%, 100% { border-color: transparent; }
+        }
+
+        .hero p {
+            margin-bottom: 30px;
+            color: #888;
+            font-size: 1.1rem;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .social-links {
+            margin: 30px 0;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin: 0 10px;
+            background-color: #1f1f1f;
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+            color: #00adb5;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid #00adb5;
+        }
+
+        .social-links a:hover {
+            background-color: #00adb5;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 173, 181, 0.3);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #00adb5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+
+        .btn:hover {
+            background-color: #007f85;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 173, 181, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #00adb5;
+            color: #00adb5;
+        }
+
+        .btn-outline:hover {
+            background-color: #00adb5;
+            color: #fff;
+        }
+
+        /* Section Styling */
+        .container {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #00adb5;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .skills span {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            color: #00adb5;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 2px solid #00adb5;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .skills span:hover {
+            background: #00adb5;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 173, 181, 0.3);
+        }
+
+        /* Project Cards */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            border-top: 3px solid #00adb5;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 173, 181, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 173, 181, 0.2);
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: #00adb5;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .card-link:hover {
+            gap: 10px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%);
+        }
+
+        #contact p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin: 15px 0;
+        }
+
+        .contact-email {
+            color: #00adb5 !important;
+            font-size: 1.3rem !important;
+            font-weight: 600;
+            margin: 30px 0 !important;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #1f1f1f;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Mobile Responsiveness */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 92vh;
+                top: 8vh;
+                background-color: rgba(18, 18, 18, 0.98);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in;
+                border-top: 1px solid #333;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links li {
+                opacity: 0;
+                margin: 30px 0;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h3 {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 60px 5%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links a {
+                margin: 0 5px;
+            }
+        }
+
+        .nav-active {
+            transform: translateX(0%);
+        }
+
+        .toggle .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .toggle .line2 {
+            opacity: 0;
+        }
+
+        .toggle .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        @keyframes navLinkFade {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Moin's<span>Port.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-item">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span class="highlight">Md Moinuddin</span></h1>
+            <h3 class="typewriter">I am a <span id="typing-text"></span></h3>
+            <p>B.Tech Student | Web Enthusiast | Problem Solver</p>
+            
+            <div class="social-links">
+                <a href="https://github.com/Moin620" target="_blank" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/md-moinuddin-156815307" target="_blank" title="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="mailto:md3249737@gmail.com" title="Email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div>
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <div class="about-content fade-in">
+            <p>I am currently pursuing my B.Tech in Computer Science Engineering with a passion for creating innovative solutions through code. I enjoy working on diverse projects that challenge me to learn new technologies and improve my problem-solving skills. My focus is on writing clean, efficient code and building applications that make a real difference.</p>
+            <p>When I'm not coding, I'm exploring the latest tech trends, contributing to open-source projects, and continuously expanding my skill set to stay at the forefront of the ever-evolving tech landscape.</p>
+            <div class="skills">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Java</span>
+                <span>Python</span>
+                <span>Git</span>
+                <span>Kivy</span>
+                <span>Web Design</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            
+            <div class="card fade-in">
+                <h3>Hospital Management Webpage</h3>
+                <p>A responsive front-end website for managing hospital operations. Built using <strong>HTML, CSS, and JavaScript</strong> to create an interactive and user-friendly interface for streamlined healthcare management.</p>
+            </div>
+
+            <div class="card fade-in">
+                <h3>Image Segmentation Application</h3>
+                <p>A desktop application for advanced image processing. Developed using <strong>Python</strong> for the segmentation algorithms and <strong>Kivy</strong> framework to create an intuitive graphical user interface.</p>
+            </div>
+
+            <div class="card fade-in">
+                <h3>To-Do List Manager</h3>
+                <p>A comprehensive task management tool built with <strong>Java</strong>. Features include adding, deleting, editing tasks, setting priorities, and tracking daily productivity efficiently.</p>
+            </div>
+
+            <div class="card fade-in">
+                <h3>Advanced Calculator</h3>
+                <p>A functional calculator application developed in <strong>Java</strong> with support for standard mathematical operations, scientific functions, and a clean, intuitive user interface.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Get In Touch</h2>
+        <p>I'm currently seeking internship opportunities to apply my skills and learn from industry experts.</p>
+        <p>Have a project in mind or want to discuss opportunities? Feel free to reach out!</p>
+        <p class="contact-email">md3249737@gmail.com</p>
+        <div>
+            <a href="mailto:md3249737@gmail.com" class="btn">Send Email</a>
+            <a href="https://www.linkedin.com/in/md-moinuddin-156815307" target="_blank" class="btn btn-outline">Connect on LinkedIn</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by Md Moinuddin • © 2025 • Made with passion and code</p>
+    </footer>
+
+    <script>
+        // Burger Menu
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            navItems.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+            burger.classList.toggle('toggle');
+        });
+
+        // Close menu on link click
+        navItems.forEach((link) => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-active');
+                burger.classList.remove('toggle');
+                navItems.forEach((link) => {
+                    link.style.animation = '';
+                });
+            });
+        });
+
+        // Typing Effect
+        const textElement = document.getElementById('typing-text');
+        const phrases = ['B.Tech Student', 'Web Developer', 'Coder', 'Problem Solver'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 100 : 150);
+            }
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for internal navigation links only
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // Only prevent default for section links, not for external links
+                if (href && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize typing effect
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 500);
+        });
+    </script>
+</body>
+</html>
